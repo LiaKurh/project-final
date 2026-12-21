@@ -1,6 +1,7 @@
 package com.javarush.jira.common.internal.config;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.thymeleaf.spring6.SpringTemplateEngine;
@@ -14,9 +15,9 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class ThymeleafConfig {
     private final AppProperties appProperties;
+    private final MessageSource messageSource;
 
     @Bean
-    // Attention: with TemplateEngine clear cache doesn't work
     public SpringTemplateEngine thymeleafTemplateEngine() {
         SpringTemplateEngine engine = new SpringTemplateEngine();
         FileTemplateResolver viewResolver = createTemplateResolver("./resources/view/");
@@ -25,6 +26,7 @@ public class ThymeleafConfig {
         FileTemplateResolver mailResolver = createTemplateResolver("./resources/mails/");
         mailResolver.setOrder(2);
         engine.setTemplateResolvers(Set.of(viewResolver, mailResolver));
+        engine.setTemplateEngineMessageSource(messageSource);
         return engine;
     }
 

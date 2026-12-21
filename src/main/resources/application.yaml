@@ -11,6 +11,11 @@ spring:
     import: optional:classpath:application-secret.yaml
   init:
     mode: never
+
+  messages:
+    basename: messages
+    encoding: UTF-8
+
   jpa:
     show-sql: true
     open-in-view: false
@@ -100,3 +105,4 @@ server:
       enabled: true # Enable http encoding support
       force: true
 springdoc.swagger-ui.path: /doc
+

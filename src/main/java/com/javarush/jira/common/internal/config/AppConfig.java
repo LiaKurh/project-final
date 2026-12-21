@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.i18n.LocaleContext;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.http.ProblemDetail;
@@ -40,6 +42,17 @@ public class AppConfig {
                 setCorePoolSize(appProperties.getMailSendingProps().corePoolSize);
                 setMaxPoolSize(appProperties.getMailSendingProps().maxPoolSize);
                 setThreadNamePrefix("mail-");
+                setTaskDecorator(runnable -> {
+                    LocaleContext localeContext = LocaleContextHolder.getLocaleContext();
+                    return () -> {
+                        try {
+                            LocaleContextHolder.setLocaleContext(localeContext);
+                            runnable.run();
+                        } finally {
+                            LocaleContextHolder.resetLocaleContext();
+                        }
+                    };
+                });
             }
         };
     }
